@@ -7,7 +7,22 @@
       (function () {
         var l = window.location;
         var segs = l.pathname.split('/').filter(Boolean);
-        if (l.hostname.endsWith('.github.io') && segs.length > 0) {
+        var appRoots = [
+          'collections',
+          'product',
+          'custom-jewellery',
+          'about',
+          'reviews',
+          'contact',
+          'admin',
+          'privacy-policy',
+          'terms-and-conditions'
+        ];
+        if (
+          l.hostname.endsWith('.github.io') &&
+          segs.length > 0 &&
+          appRoots.indexOf(segs[0]) === -1
+        ) {
           var repoBase = '/' + segs[0] + '/';
           var route = '/' + segs.slice(1).join('/');
           var target = l.origin + repoBase + (route !== '/' ? '#' + route : '');
