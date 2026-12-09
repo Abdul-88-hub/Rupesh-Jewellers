@@ -14,12 +14,16 @@ function isHashHost(): boolean {
   if (typeof window === 'undefined') return false;
   return (
     window.location.hostname.endsWith('.github.io') ||
-    window.location.protocol === 'file:'
+    window.location.protocol === 'file:' ||
+    window.location.hash.startsWith('#/')
   );
 }
 
 function readCurrentRoute(): string {
   if (typeof window === 'undefined') return '/';
+  if (window.location.hash.startsWith('#/')) {
+    return window.location.hash.replace(/^#/, '') || '/';
+  }
   if (isHashHost()) {
     const rawHash = window.location.hash.replace(/^#/, '');
     if (!rawHash || rawHash === '/') return '/';
