@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rupesh Jewellers</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var segs = l.pathname.split('/').filter(Boolean);
+        if (l.hostname.endsWith('.github.io') && segs.length > 0) {
+          var repoBase = '/' + segs[0] + '/';
+          var route = '/' + segs.slice(1).join('/');
+          var target = l.origin + repoBase + (route !== '/' ? '#' + route : '');
+          l.replace(target);
+        } else {
+          l.replace(l.origin + '/#' + l.pathname + l.search);
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -19,6 +19,7 @@ import {
 import {
   GENERATED_ASSETS,
   GOOGLE_PROFILE_REVIEW_THEMES,
+  resolveImageSrc,
   STORE_INFO,
   TRUST_PILLARS,
 } from '../data/storeInfo';
@@ -64,7 +65,7 @@ export function HomePage() {
       <section className="relative min-h-[84vh] lg:min-h-[92vh] flex items-end md:items-center overflow-hidden bg-[#282421]">
         <div className="absolute inset-0 overflow-hidden">
           <img
-            src={banner.imageUrl || GENERATED_ASSETS.hero}
+            src={resolveImageSrc(banner.imageUrl) || GENERATED_ASSETS.hero}
             alt="Rupesh Jewellers gold necklace and engagement ring showcase"
             loading="eager"
             referrerPolicy="no-referrer"

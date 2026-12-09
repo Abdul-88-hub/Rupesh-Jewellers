@@ -1,3 +1,9 @@
+import heroShowcaseImg from '../assets/images/hero_jewellery_showcase_1796748669437.jpg';
+import yellowGoldImg from '../assets/images/collection_yellow_gold_1796748669491.jpg';
+import roseGoldImg from '../assets/images/collection_rose_gold_1796748670444.jpg';
+import engagementRingsImg from '../assets/images/collection_engagement_rings_1796748670178.jpg';
+import silverJewelleryImg from '../assets/images/collection_silver_jewellery_1796748671194.jpg';
+import customAtelierImg from '../assets/images/custom_craftsmanship_atelier_1796748670384.jpg';
 import type { Banner, Category, Product, Review } from '../types/jewellery';
 
 export const STORE_INFO = {
@@ -24,13 +30,31 @@ export const STORE_INFO = {
 } as const;
 
 export const GENERATED_ASSETS = {
-  hero: '/src/assets/images/hero_jewellery_showcase_1796748669437.jpg',
-  yellowGold: '/src/assets/images/collection_yellow_gold_1796748669491.jpg',
-  roseGold: '/src/assets/images/collection_rose_gold_1796748670444.jpg',
-  engagement: '/src/assets/images/collection_engagement_rings_1796748670178.jpg',
-  silver: '/src/assets/images/collection_silver_jewellery_1796748671194.jpg',
-  customAtelier: '/src/assets/images/custom_craftsmanship_atelier_1796748670384.jpg',
+  hero: heroShowcaseImg,
+  yellowGold: yellowGoldImg,
+  roseGold: roseGoldImg,
+  engagement: engagementRingsImg,
+  silver: silverJewelleryImg,
+  customAtelier: customAtelierImg,
 } as const;
+
+const LEGACY_ASSET_MAP: Record<string, string> = {
+  '/src/assets/images/hero_jewellery_showcase_1796748669437.jpg': heroShowcaseImg,
+  '/src/assets/images/collection_yellow_gold_1796748669491.jpg': yellowGoldImg,
+  '/src/assets/images/collection_rose_gold_1796748670444.jpg': roseGoldImg,
+  '/src/assets/images/collection_engagement_rings_1796748670178.jpg': engagementRingsImg,
+  '/src/assets/images/collection_silver_jewellery_1796748671194.jpg': silverJewelleryImg,
+  '/src/assets/images/custom_craftsmanship_atelier_1796748670384.jpg': customAtelierImg,
+};
+
+export function resolveImageSrc(src?: string): string {
+  if (!src) return '';
+  if (LEGACY_ASSET_MAP[src]) return LEGACY_ASSET_MAP[src];
+  if (src.startsWith('/src/assets/')) {
+    return `.${src}`;
+  }
+  return src;
+}
 
 export const DEFAULT_HERO_BANNER: Banner = {
   id: 'hero-primary',

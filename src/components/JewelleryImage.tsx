@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Gem } from 'lucide-react';
+import { resolveImageSrc } from '../data/storeInfo';
 
 interface JewelleryImageProps {
   src?: string;
@@ -21,8 +22,9 @@ export function JewelleryImage({
   variant = 'ivory',
 }: JewelleryImageProps) {
   const [failed, setFailed] = useState(false);
+  const resolvedSrc = resolveImageSrc(src);
 
-  const showFallback = !src || failed;
+  const showFallback = !resolvedSrc || failed;
 
   if (showFallback) {
     const bgClass =
@@ -62,7 +64,7 @@ export function JewelleryImage({
   return (
     <div className={`relative overflow-hidden bg-[#F3EDE4] ${className}`}>
       <img
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         referrerPolicy="no-referrer"

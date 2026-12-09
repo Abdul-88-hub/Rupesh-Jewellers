@@ -10,24 +10,56 @@ const RouterContext = createContext<RouterContextValue>({
   navigate: () => {},
 });
 
+function isHashHost(): boolean {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.location.hostname.endsWith('.github.io') ||
+    window.location.protocol === 'file:'
+  );
+}
+
+function readCurrentRoute(): string {
+  if (typeof window === 'undefined') return '/';
+  if (isHashHost()) {
+    const rawHash = window.location.hash.replace(/^#/, '');
+    if (!rawHash || rawHash === '/') return '/';
+    return rawHash.startsWith('/') ? rawHash : `/${rawHash}`;
+  }
+  const path = window.location.pathname || '/';
+  if (path === '/index.html') return '/';
+  return path;
+}
+
 export function RouterProvider({ children }: { children: React.ReactNode }) {
-  const [pathname, setPathname] = useState<string>(() => window.location.pathname || '/');
+  const [pathname, setPathname] = useState<string>(() => readCurrentRoute());
 
   useEffect(() => {
-    const onPopState = () => {
-      setPathname(window.location.pathname || '/');
+    const syncRoute = () => {
+      setPathname(readCurrentRoute());
     };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, []);
 
   const navigate = useCallback((to: string) => {
     const [rawPath, hash] = to.split('#');
     const targetPath = rawPath || '/';
-    if (targetPath !== window.location.pathname) {
+
+    if (isHashHost()) {
+      const nextHash = `#${targetPath}`;
+      if (window.location.hash !== nextHash) {
+        window.location.hash = nextHash;
+      }
+      setPathname(targetPath);
+    } else if (targetPath !== window.location.pathname) {
       window.history.pushState({}, '', to);
       setPathname(targetPath);
     }
+
     if (hash) {
       window.setTimeout(() => {
         const el = document.getElementById(hash);
@@ -57,6 +89,7 @@ interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
 
 export function Link({ to, onClick, children, ...rest }: LinkProps) {
   const { navigate } = useRouter();
+  const href = isHashHost() ? `#${to}` : to;
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
@@ -68,7 +101,7 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
   };
 
   return (
-    <a href={to} onClick={handleClick} {...rest}>
+    <a href={href} onClick={handleClick} {...rest}>
       {children}
     </a>
   );
