@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #4A1827;
+  --color-wine: #64283C;
+  --color-maroon: #35121F;
+  --color-gold: #C5A46D;
+  --color-gold-antique: #A9854F;
+  --color-gold-light: #E4D2AA;
+  --color-ivory: #FBF8F2;
+  --color-cream: #F3EDE4;
+  --color-ink: #282421;
+  --color-muted: #77716A;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-script: "Italianno", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-ivory);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes heroSlowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-hero-zoom {
+  animation: heroSlowZoom 18s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-zoom {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

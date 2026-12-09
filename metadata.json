@@ -1,0 +1,6 @@
+{
+  "name": "Rupesh Jewellers",
+  "description": "Rupesh Jewellers (रुपेश ज्वेलर्स) – Trusted jewellery store in Malad West, Mumbai. Explore Gold, Rose Gold, Silver jewellery, Engagement Rings & Custom Designs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

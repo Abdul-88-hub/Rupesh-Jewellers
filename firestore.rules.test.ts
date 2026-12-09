@@ -1,0 +1,117 @@
+/**
+ * Security Rule Verification Suite — Dirty Dozen Payloads
+ * Intended for @firebase/rules-unit-testing against Firestore Emulator.
+ */
+
+export const DIRTY_DOZEN_SCENARIOS = [
+  {
+    id: 1,
+    name: 'Unauthenticated Product Write',
+    collection: 'products',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 2,
+    name: 'Non-Admin Product Update',
+    collection: 'products',
+    operation: 'update',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 3,
+    name: 'Shadow Field Injection on Enquiry',
+    collection: 'enquiries',
+    operation: 'create',
+    payload: {
+      fullName: 'Test Visitor',
+      phone: '+91 9876543210',
+      interestedIn: 'Gold Ring',
+      message: 'Please share design details.',
+      enquiryType: 'product',
+      status: 'new',
+      isAdminApproved: true,
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 4,
+    name: 'Enquiry Status Forgery on Create',
+    collection: 'enquiries',
+    operation: 'create',
+    payload: {
+      fullName: 'Test Visitor',
+      phone: '+91 9876543210',
+      interestedIn: 'Gold Ring',
+      message: 'Please share design details.',
+      enquiryType: 'product',
+      status: 'resolved',
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 5,
+    name: 'PII Scraping on Enquiries List',
+    collection: 'enquiries',
+    operation: 'list',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 6,
+    name: 'PII Direct Read on Enquiry Doc',
+    collection: 'enquiries',
+    operation: 'get',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 7,
+    name: 'Unpublished Draft List Scraping',
+    collection: 'products',
+    operation: 'list_unfiltered',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 8,
+    name: 'Document ID Poisoning',
+    collection: 'enquiries',
+    operation: 'create_invalid_id',
+    docId: 'invalid$id!' + 'a'.repeat(200),
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 9,
+    name: 'Message Length Overflow (>1500 chars)',
+    collection: 'enquiries',
+    operation: 'create',
+    payload: {
+      fullName: 'Test Visitor',
+      phone: '+91 9876543210',
+      interestedIn: 'Custom',
+      message: 'x'.repeat(2000),
+      enquiryType: 'custom',
+      status: 'new',
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 10,
+    name: 'Client Timestamp Tampering',
+    collection: 'enquiries',
+    operation: 'create_past_timestamp',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 11,
+    name: 'Self-Assigned Admin Escalation',
+    collection: 'admins',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 12,
+    name: 'Unverified Email Admin Spoofing',
+    collection: 'enquiries',
+    operation: 'list_unverified_email',
+    expected: 'PERMISSION_DENIED',
+  },
+] as const;
